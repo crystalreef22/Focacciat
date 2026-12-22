@@ -68,6 +68,28 @@ ColumnLayout {
                     MouseArea {
                         onClicked: forceActiveFocus()
                         anchors.fill: parent
+                        KeyNavigation.tab: textInput
+                        Keys.onPressed: (event) => {
+                            if (event.modifiers !== Qt.NoModifier && event.modifiers !== Qt.ShiftModifier) {
+                                event.accepted = false;
+                                return;
+                            }
+                            switch (event.key) {
+                                case (Qt.Key_Return):
+                                case (Qt.Key_Enter):
+                                case (Qt.Key_Escape):
+                                case (Qt.Key_Tab):
+                                case (Qt.Key_Backtab):
+                                event.accepted = false;
+                                return;
+                            }
+
+                            if (event.text.length > 0) {
+                                textInput.forceActiveFocus();
+                                textInput.text += event.text;
+                                event.accepted = true;
+                            } else { event.accepted = false; }
+                        }
                     }
                     RowLayout {
                         id: todoDelegateLayout
@@ -93,15 +115,18 @@ ColumnLayout {
                             }
                         }
                         CheckBox {
+                            id: doneCheckbox
                             checked: model.item.done
                             onClicked: model.item.done = checked
                         }
                         TextInput {
+                            id: textInput
                             Layout.fillWidth: true
                             clip: true
                             onEditingFinished: model.item.description = text
                             text: model.item.description
                             focusPolicy: Qt.StrongFocus
+                            KeyNavigation.backtab: doneCheckbox // otherwise might go to general item focus
                         }
                         TimeInput {
                             visible: todoDelegateLayout.width > 175
@@ -140,6 +165,17 @@ ColumnLayout {
                             }
                         }
                     }
+                    /* not working yet
+                    Item { // fix focus next
+                        activeFocusOnTab: true
+                        onFocusChanged: {
+                            if (activeFocus) {
+                                forceActiveFocus(listView.index);
+                            }
+                        }
+                    }
+                    */
+
                     MouseArea {
                         acceptedButtons: Qt.RightButton
                         anchors.fill: parent
@@ -157,6 +193,7 @@ ColumnLayout {
             acceptedButtons: Qt.NoButton // disable flicking
             model: GlobalState.todoModel
             delegate: todoListViewDelegate
+
 
             MouseArea {
                 onClicked: forceActiveFocus()

@@ -6,6 +6,8 @@
 
 #include <QCommandLineParser>
 
+#include <QStyleHints>
+
 #include "blockers/blocklist.h"
 #include "globalstate.h"
 
@@ -36,6 +38,8 @@ int main(int argc, char *argv[])
     } else {
         engine.loadFromModule("Focacciat", "Main");
     }
+
+    app.styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
 
     QObject::connect(&app, &QGuiApplication::aboutToQuit, &app, [=] {
         // Blocklist::removeAllBlocks();
