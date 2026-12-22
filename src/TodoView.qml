@@ -37,7 +37,7 @@ ColumnLayout {
                 height: todoListViewContent.height
                 Rectangle {
                     id: todoListViewContent
-                    width: parent.width
+                    width: todoListView.width
                     height: 32
                     color: todoListViewDragArea.held ? "yellow" : (model.active ? myPalette.highlight : myPalette.dark)
                     states: State {
@@ -97,7 +97,8 @@ ColumnLayout {
                         anchors.verticalCenter: parent.verticalCenter
 
                         Rectangle {
-                            width: 20; height: 31
+                            width: 20; height: 32
+                            color: "#20000000"
                             MouseArea {
                                 id: todoListViewDragArea
 
@@ -111,7 +112,8 @@ ColumnLayout {
                                 onReleased: held = false
                             }
                             Label {
-                                text: "mv"
+                                anchors.centerIn: parent
+                                text: "\u283F"
                             }
                         }
                         CheckBox {
