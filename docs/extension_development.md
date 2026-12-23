@@ -81,7 +81,7 @@ If a successful response is received from Focacciat, you may start doing stuff. 
 }
 ```
 
-## Retrieve blocklist
+## Retrieve active blocklist
 
 ```json
 {
@@ -104,12 +104,12 @@ If a successful response is received from Focacciat, you may start doing stuff. 
 }
 ```
 
-## Add to currently enabled blocklist
+## Add to active blocklist
 
 ```json
 {
     "type": "request",
-    "action": "blocklist.appendToCurrent",
+    "action": "blocklist.append",
     "data": ["example.net"]
 }
 ```
@@ -124,11 +124,33 @@ If a successful response is received from Focacciat, you may start doing stuff. 
 
 ## Blocklist changed
 
+To receive notifications first subscribe to them.
+
 ```json
 {
-    "type": "message",
-    "message": "blocklist.changed"
+    "type": "request",
+    "action": "blocklist.subscribe"
 }
 ```
 
-You will need to call blocklist.get yourself.
+```json
+{
+    "type": "response",
+    "action": "blocklist.subscribe",
+    "success": true
+}
+```
+
+```json
+{
+    "type": "notification",
+    "notification": "blocklist.changed"
+    "name": "blocklist 1",
+    "UUID": "{some uuid}",
+    "data": [
+        "example.com",
+        "example.org"
+    ]
+    "success": true
+}
+```
