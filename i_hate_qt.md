@@ -1,0 +1,1 @@
+things work on qt 9 but not on qt 12. i followed the tutorial at https://doc.qt.io/qt-6/qtquick-tutorials-dynamicview-dynamicview3-example.html but for some reason it stopped working when i upgraded qt. this is the *second* time they've broken my project with a *minor* update. sometimes, i wonder if it might be easier to rewrite the whole thing in Skia.
