@@ -7,7 +7,10 @@
 
 #include <QTimer>
 
+
 #include "todoitem.h"
+
+class QDateTime;
 
 class TodoModel : public QAbstractListModel
 {
@@ -16,6 +19,7 @@ class TodoModel : public QAbstractListModel
     Q_PROPERTY(bool paused READ paused WRITE setPaused NOTIFY pausedChanged FINAL)
     Q_PROPERTY(long long pausedTime READ pausedTime WRITE setPausedTime NOTIFY pausedTimeChanged FINAL)
     Q_PROPERTY(long long totalTimeLeft READ totalTimeLeft NOTIFY totalTimeLeftChanged FINAL)
+    Q_PROPERTY(QDateTime finishDate READ finishDate NOTIFY finishDateChanged FINAL)
     QML_ELEMENT
     QML_UNCREATABLE("Managed by GlobalState.h")
 
@@ -45,9 +49,11 @@ public:
     bool paused() const;
     bool setPaused(bool value);
     long long pausedTime();
-    void setPausedTime(long long value);
+    void setPausedTime(long long value); // TODO: move simple setters getters into header
 
     long long totalTimeLeft() const;
+
+    QDateTime finishDate() const; // TODO: time left and finish date should be *per project* (but projects don't exist)
 
 
     QJsonObject serialize() const;
@@ -60,6 +66,8 @@ signals:
     void activeBlocklistChanged(QModelIndex idx);
 
     void totalTimeLeftChanged();
+
+    void finishDateChanged();
 
 public slots:
     void appendItem();

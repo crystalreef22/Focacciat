@@ -5,6 +5,7 @@
 #include <QJsonObject>
 #include "blockers/blocklist.h"
 #include <globalstate.h>
+#include <QDateTime>
 
 TodoModel::TodoModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -22,6 +23,7 @@ void TodoModel::updateTimer() {
     } else {
         updatePausedTime();
     }
+    emit finishDateChanged(); // when ticking down maybe this is not needed, oh well
 }
 
 int TodoModel::rowCount(const QModelIndex &parent) const
@@ -178,6 +180,10 @@ long long TodoModel::totalTimeLeft() const {
         }
     }
     return sum;
+}
+
+QDateTime TodoModel::finishDate() const {
+    return QDateTime::currentDateTime().addMSecs(totalTimeLeft());
 }
 
 QJsonObject TodoModel::serialize() const {

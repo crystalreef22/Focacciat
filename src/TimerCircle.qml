@@ -269,7 +269,7 @@ Item {
             id: stopButton
             icon.name: "stop"
             holdable: true;
-            enabled: GlobalState.todoModel.activeItem.timeElapsed !== 0;
+            enabled: GlobalState.todoModel.activeItem?.timeElapsed !== 0;
             onHoldDone: {
                 GlobalState.todoModel.paused = true;
                 GlobalState.todoModel.pausedTime += GlobalState.todoModel.activeItem.timeElapsed;

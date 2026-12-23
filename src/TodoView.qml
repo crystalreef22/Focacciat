@@ -9,6 +9,9 @@ import Focacciat
 // https://github.com/rohanrajpal/QtToDoList
 // https://www.youtube.com/watch?v=9BcAYDlpuT8
 
+
+// TODO!!!! https://github.com/agateau/listviewdragitem/
+
 ColumnLayout {
     id: root
     property string labelText: ""
@@ -236,8 +239,18 @@ ColumnLayout {
 
     ColumnLayout {
         Layout.alignment: Qt.AlignBottom
-        Text {
-            text: FormatUtils.msToTime(GlobalState.todoModel.totalTimeLeft) + qsTr(" left");
+        RowLayout {
+            Text {
+                id: timeLeftInfo
+                text: FormatUtils.msToTime(GlobalState.todoModel.totalTimeLeft) + qsTr(" left");
+                font.features: { "tnum": true }
+            }
+            Text {
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignRight
+                text: qsTr("T: ") + Qt.formatTime(GlobalState.todoModel.finishDate, Locale.ShortFormat);
+                font.features: { "tnum": true }
+            }
         }
         RowLayout {
             Button {
